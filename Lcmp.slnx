@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lcmp.Core/Lcmp.Core.csproj" />
+    <Project Path="src/Lcmp.Initiator/Lcmp.Initiator.csproj" />
+    <Project Path="src/Lcmp.Recipient/Lcmp.Recipient.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Lcmp.Tests/Lcmp.Tests.csproj" />
+  </Folder>
+</Solution>

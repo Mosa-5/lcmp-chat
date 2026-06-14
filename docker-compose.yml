@@ -1,0 +1,25 @@
+# Automated cross-container demo: two containers (two "hosts") on one bridge
+# network. The recipient auto-accepts; the initiator discovers it over UDP
+# broadcast and completes the handshake. Run with:
+#
+#   docker compose up --build
+#
+# Watch for "Handshake ACCEPTED" in both logs, then Ctrl+C / `docker compose down`.
+# For an interactive chat use two `docker run` terminals instead (see README).
+
+services:
+  recipient:
+    build: .
+    image: lcmp
+    command: ["recipient.dll", "--nick", "bob", "--auto"]
+    networks: [lcmpnet]
+
+  initiator:
+    image: lcmp
+    command: ["initiator.dll", "--target", "bob", "--nick", "alice", "--timeout", "25", "--bcast", "255.255.255.255"]
+    depends_on: [recipient]
+    networks: [lcmpnet]
+
+networks:
+  lcmpnet:
+    driver: bridge
